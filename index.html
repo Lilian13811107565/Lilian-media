@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莉莉安文化传媒 | Lilian Culture & Media</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #0a0a0a; color: #ccc; line-height: 1.8; }
+a { color: #c9a96e; text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+section { padding: 80px 0; }
+h2 { font-size: 30px; color: #fff; margin-bottom: 40px; text-align: center; letter-spacing: 2px; }
+h2::after { content: ''; display: block; width: 50px; height: 2px; background: #c9a96e; margin: 14px auto 0; }
+h3 { font-size: 20px; color: #fff; margin-bottom: 10px; }
+.subheading { text-align: center; color: #c9a96e; font-size: 14px; letter-spacing: 3px; margin-bottom: 16px; }
+
+nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,169,110,0.15); }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.logo span { color: #c9a96e; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: #999; font-size: 14px; transition: color 0.3s; }
+.nav-links a:hover { color: #c9a96e; }
+
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0d0a06 100%); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(201,169,110,0.05) 0%, transparent 50%); animation: heroGlow 8s ease-in-out infinite; }
+@keyframes heroGlow { 0%,100% { transform: translate(0,0); } 50% { transform: translate(5%,3%); } }
+.hero-content { position: relative; z-index: 1; }
+.hero h1 { font-size: 48px; color: #fff; letter-spacing: 4px; margin-bottom: 16px; font-weight: 300; }
+.hero h1 b { color: #c9a96e; font-weight: 700; }
+.hero .en { font-size: 14px; color: #666; letter-spacing: 4px; margin-bottom: 36px; font-weight: 300; }
+.hero .slogan { font-size: 20px; color: #c9a96e; font-style: italic; letter-spacing: 2px; }
+
+.about-text { text-align: center; max-width: 800px; margin: 0 auto 50px; font-size: 15px; color: #999; line-height: 2; }
+.about-text strong { color: #c9a96e; }
+
+.numbers { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+.number-item { text-align: center; }
+.number-item .num { font-size: 48px; font-weight: 300; color: #c9a96e; display: block; }
+.number-item .label { font-size: 13px; color: #666; margin-top: 6px; }
+
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 30px; }
+.value-card { background: #121212; border: 1px solid #1a1a1a; border-radius: 6px; padding: 32px; text-align: center; }
+.value-card .v-icon { font-size: 28px; margin-bottom: 12px; }
+.value-card h3 { font-size: 17px; color: #c9a96e; margin-bottom: 10px; }
+.value-card p { font-size: 13px; color: #888; line-height: 1.7; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+.project-card { background: #121212; border: 1px solid #1a1a1a; border-radius: 6px; padding: 30px; transition: all 0.3s; }
+.project-card:hover { border-color: rgba(201,169,110,0.25); }
+.project-card.featured { border-color: rgba(201,169,110,0.3); background: linear-gradient(135deg, #121212, #1a1410); }
+.project-card .year { color: #555; font-size: 12px; margin-bottom: 6px; }
+.project-card h3 { color: #c9a96e; margin-bottom: 6px; font-size: 20px; }
+.project-card .tag { display: inline-block; background: rgba(201,169,110,0.12); color: #c9a96e; padding: 2px 10px; border-radius: 16px; font-size: 11px; margin-bottom: 10px; }
+.project-card .desc { font-size: 13px; color: #999; margin-bottom: 10px; }
+.project-card .awards { font-size: 12px; color: #777; line-height: 1.7; }
+.project-card .awards strong { color: #aaa; }
+
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.service-block { background: #121212; border: 1px solid #1a1a1a; border-radius: 6px; padding: 28px 24px; }
+.service-block .s-title { font-size: 16px; color: #c9a96e; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #1a1a1a; }
+.service-block ul { list-style: none; }
+.service-block li { font-size: 13px; color: #999; padding: 4px 0; display: flex; align-items: baseline; }
+.service-block li::before { content: '›'; color: #c9a96e; margin-right: 8px; font-size: 16px; }
+
+.strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 30px; }
+.strength-item { text-align: center; padding: 24px; background: #121212; border: 1px solid #1a1a1a; border-radius: 6px; }
+.strength-item .s-icon { font-size: 28px; margin-bottom: 10px; }
+.strength-item h3 { font-size: 15px; margin-bottom: 6px; }
+.strength-item p { font-size: 12px; color: #888; }
+
+.coming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.coming-card { background: linear-gradient(135deg, #121212, #1a1410); border: 1px solid rgba(201,169,110,0.2); border-radius: 6px; padding: 30px; }
+.coming-card h3 { color: #c9a96e; font-size: 20px; margin-bottom: 6px; }
+.coming-card .type { color: #888; font-size: 12px; margin-bottom: 12px; }
+.coming-card p { font-size: 13px; color: #999; line-height: 1.7; }
+
+.invest-note { text-align: center; color: #c9a96e; font-size: 13px; margin-top: 40px; letter-spacing: 1px; }
+
+.contact-section { background: #0d0d0d; text-align: center; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 700px; margin: 0 auto; }
+.contact-card { background: #121212; border: 1px solid #1a1a1a; border-radius: 6px; padding: 28px; }
+.contact-card .c-icon { font-size: 24px; margin-bottom: 8px; }
+.contact-card h3 { font-size: 14px; color: #c9a96e; margin-bottom: 6px; }
+.contact-card p { font-size: 15px; color: #ddd; }
+.contact-slogan { text-align: center; margin-top: 40px; }
+.contact-slogan .main { font-size: 18px; color: #c9a96e; font-style: italic; }
+.contact-slogan .sub { font-size: 13px; color: #777; margin-top: 8px; }
+
+footer { border-top: 1px solid #1a1a1a; padding: 24px 0; text-align: center; font-size: 12px; color: #555; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 30px; }
+  .nav-links { display: none; }
+  section { padding: 50px 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">莉莉安<span>文化传媒</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#works">代表作品</a></li>
+      <li><a href="#values">合作价值</a></li>
+      <li><a href="#services">核心业务</a></li>
+      <li><a href="#coming">筹备项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>莉莉安<b>文化传媒</b></h1>
+    <div class="en">LILIAN CULTURE & MEDIA</div>
+    <div class="slogan">故事工匠，全球回响<br>Crafting Stories, Echoing Globally</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>关于我们</h2>
+    <div class="about-text">
+      <p>深圳莉莉安文化传媒有限公司成立于<strong>2021年</strong>，是一家集影视<strong>投资、制作、发行</strong>为一体的综合性文化传媒企业。我们聚合体制内资深人士的行业积淀与新生代创作者的破界思维，在文化深挖与形式创新之间建立动态平衡，让每部作品既承载<strong>历史厚度</strong>，又具备<strong>未来质感</strong>。</p>
+    </div>
+    <div class="numbers">
+      <div class="number-item"><span class="num">10+</span><span class="label">国际电影节奖项</span></div>
+      <div class="number-item"><span class="num">8+</span><span class="label">影视作品</span></div>
+      <div class="number-item"><span class="num">5</span><span class="label">年行业深耕</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="works" style="background:#0d0d0d;">
+  <div class="container">
+    <h2>代表作品</h2>
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div class="year">2024 · 独家出品摄制</div>
+        <h3>秋水伊人</h3>
+        <div class="tag">广东省重点影片项目库扶持</div>
+        <div class="desc">潮语院线电影 · 岭南文化潮剧题材，以女性视角重构潮商乡愁。2025年下半年全国公映。</div>
+        <div class="awards">
+          <strong>🏆 第58届休斯顿国际电影节「雷米奖」</strong><br>
+          🏆 首届亚洲艺术电影节「最佳故事片提名」<br>
+          🏆 香港国际紫荆花电影节主竞赛单元入围
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="year">2025 · 中日合拍</div>
+        <h3>虚构之馆</h3>
+        <div class="tag">心理 · 惊悚 · 悬疑</div>
+        <div class="desc">与日本东京株式会社JCC联合开发，2025年下半年开机，正在筹备制作中。</div>
+      </div>
+      <div class="project-card">
+        <div class="year">2022 · 制作方</div>
+        <h3>此生有约</h3>
+        <div class="tag">院线电影</div>
+        <div class="awards">
+          <strong>🏆 马德里国际电影节「最佳外语故事片奖」</strong><br>
+          🏆 戛纳国际电影节「6月最佳亚洲电影」<br>
+          🏆 费拉拉国际电影节「最佳男主角奖」<br>
+          🏆 最佳外语片导演/剪辑/音效提名
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="year">2023 · 联合制作</div>
+        <h3>玩转门神</h3>
+        <div class="tag">方言 · 奇幻</div>
+        <div class="awards">
+          🏆 巴塞罗那环球国际电影节「最佳创新故事」<br>
+          🏆 戛纳地中海国际电影节「最佳奇幻电影」<br>
+          🏆 美国奇迹国际电影节「评委会特别奖」<br>
+          🏆 香港紫荆花国际电影节「最佳美术奖」
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="year">2024 · 联合出品</div>
+        <h3>少女厨神养成记</h3>
+        <div class="tag">喜剧</div>
+        <div class="desc">后期制作阶段。</div>
+      </div>
+      <div class="project-card">
+        <div class="year">2025 · 独家创作</div>
+        <h3>甲骨密码</h3>
+        <div class="tag">AI科幻短剧 · 60集</div>
+        <div class="desc">境外势力企图以AI病毒污染甲骨文数据库。以科幻形态追问：为何中华文明能于当代复兴？答案藏在甲骨刻辞的密码里。制作中。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="values">
+  <div class="container">
+    <h2>合作价值</h2>
+    <div class="subheading">—— 我们致力于 ——</div>
+    <div class="values">
+      <div class="value-card">
+        <div class="v-icon">📜</div>
+        <h3>传统文化现代表达</h3>
+        <p>通过类型片手法激活非遗IP，让历史照进现实</p>
+      </div>
+      <div class="value-card">
+        <div class="v-icon">🤖</div>
+        <h3>科技赋能叙事</h3>
+        <p>探索AI、虚拟制作等前沿技术与影视艺术的融合</p>
+      </div>
+      <div class="value-card">
+        <div class="v-icon">🌐</div>
+        <h3>国际资源整合</h3>
+        <p>中日合拍经验 + 全球电影节通路，助力作品跨境传播</p>
+      </div>
+    </div>
+    <div class="invest-note">诚邀影视投资、技术研发等合作伙伴，共同打造下一个国际级文化符号</div>
+  </div>
+</section>
+
+<section id="services" style="background:#0d0d0d;">
+  <div class="container">
+    <h2>核心业务</h2>
+    <div class="subheading" style="margin-bottom:30px;">专业影视内容全流程服务商</div>
+    <div class="services-grid">
+      <div class="service-block">
+        <div class="s-title">🎬 影视制作全流程</div>
+        <ul>
+          <li>创意孵化与剧本开发</li>
+          <li>专业电影/短片拍摄与制作</li>
+          <li>后期剪辑与特效制作</li>
+          <li>电影出品与投资</li>
+          <li>影视宣发一体化</li>
+          <li>整合营销策略制定</li>
+          <li>全媒体平台宣发执行</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="s-title">🏆 国际电影节全案申报</div>
+        <ul>
+          <li>全球电影节策略定制</li>
+          <li>申报材料专业制作（英文字幕/宣传包）</li>
+          <li>国际评审与媒体资源对接</li>
+          <li>全流程申报执行与跟踪</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="s-title">🤖 AI赋能创意短剧</div>
+        <ul>
+          <li>AI创意策划与剧本生成</li>
+          <li>高效AI短剧制作</li>
+          <li>创新型短视频内容解决方案</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="s-title">🌐 专业影视字幕翻译</div>
+        <ul>
+          <li>精准电影字幕制作（中英等多语种）</li>
+          <li>专业影视翻译（配音/字幕）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="container">
+    <h2>我们的优势</h2>
+    <div class="strengths">
+      <div class="strength-item">
+        <div class="s-icon">🔗</div>
+        <h3>全链条服务</h3>
+        <p>从创意立项到银幕，一站式方案</p>
+      </div>
+      <div class="strength-item">
+        <div class="s-icon">👥</div>
+        <h3>专业团队</h3>
+        <p>制片人、导演、编剧、后期、翻译等精英</p>
+      </div>
+      <div class="strength-item">
+        <div class="s-icon">💡</div>
+        <h3>技术创新</h3>
+        <p>拥抱AI等前沿技术，提升效率与品质</p>
+      </div>
+      <div class="strength-item">
+        <div class="s-icon">🌍</div>
+        <h3>国际视野</h3>
+        <p>精通跨文化传播，助力中国故事走向世界</p>
+      </div>
+      <div class="strength-item">
+        <div class="s-icon">✨</div>
+        <h3>品质保证</h3>
+        <p>每个环节精益求精，打造精品内容</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coming" style="background:#0d0d0d;">
+  <div class="container">
+    <h2>重磅筹备项目</h2>
+    <div class="subheading">开放合作 · 诚邀投资</div>
+    <div class="coming-grid">
+      <div class="coming-card">
+        <h3>陈三五娘：井中谜影</h3>
+        <div class="type">古典悬疑 · 探案 · 爱情</div>
+        <p>以国家级非遗「陈三五娘」为原型，古今双线叙事解构封建时代爱情悲剧。通过现代探案视角揭露传统礼教对个体命运的碾压，赋予经典IP当代思辨价值。</p>
+      </div>
+      <div class="coming-card">
+        <h3>倒带</h3>
+        <div class="type">温情 · 悬疑</div>
+        <p>主播麦子与失忆科学家何婆婆的跨代际对话，探讨记忆、亲情与科技伦理的边界。以悬疑叙事包裹人文内核，呈现阿尔茨海默症群体背后的社会议题。</p>
+      </div>
+      <div class="coming-card">
+        <h3>姿娘</h3>
+        <div class="type">现实主义 · 情感 · 年代</div>
+        <p>以改革开放四十年为背景，讲述潮州女性雪儿在时代洪流中坚守爱情、开拓事业的传奇一生。她们的故事，就是时代的故事。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2>联系我们</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <h3>电话</h3>
+        <p>13811107565</p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📧</div>
+        <h3>邮箱</h3>
+        <p>13811107565@139.com</p>
+      </div>
+    </div>
+    <div class="contact-slogan">
+      <div class="main">携手莉莉安，共创光影未来</div>
+      <div class="sub">Partner with Lilian, Illuminate Your Story<br>让世界，看懂中国故事</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2021-2026 Shenzhen Lilian Culture and Media Co., Ltd. 深圳莉莉安文化传媒有限公司</p>
+  </div>
+</footer>
+
+</body>
+</html>
